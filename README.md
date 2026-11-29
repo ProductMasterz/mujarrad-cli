@@ -39,14 +39,9 @@
 
 ## Version Status
 
-**Current Version**: `1.2.0-alpha.2` (Alpha)
+**Current Version**: `1.2.0`, part of the Mujarrad v1 stable release (backend 3.0.0).
 
-This CLI is in **active alpha development**. While core functionality is stable and tested, you should expect:
-
-- **Feature Changes**: New features may be added, modified, or removed based on feedback
-- **Breaking Changes**: Commands, options, and configurations may change between minor versions
-- **API Evolution**: The underlying API and data structures are being refined
-- **Beta Timeline**: We expect to reach beta status after completing comprehensive user testing
+The commands for schemas, content, search, versions and the logic tier (`api`, `orgs`, `spaces`, `logic`, `test`) are the v1 surface and follow the frozen v1 API. AI agents should start with [docs/10-build-with-an-agent.md](docs/10-build-with-an-agent.md). The Obsidian vault commands (`init`, `clone`, `sync`) keep their earlier status.
 
 **What's Stable**:
 - ✅ Authentication (login, logout, registration)
