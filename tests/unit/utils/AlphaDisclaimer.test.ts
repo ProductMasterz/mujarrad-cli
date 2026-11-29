@@ -89,7 +89,7 @@ describe('AlphaDisclaimer', () => {
       expect(result).toBe(true);
     });
 
-    it('should return true when version level changes (beta → stable)', async () => {
+    it('should return false for a stable version, even after beta', async () => {
       const config = {
         apiBaseUrl: 'https://api.mujarrad.com',
         logLevel: 'info',
@@ -101,7 +101,7 @@ describe('AlphaDisclaimer', () => {
       } as Config;
 
       const result = await AlphaDisclaimer.shouldShow('1.0.0', config);
-      expect(result).toBe(true);
+      expect(result).toBe(false);
     });
 
     it('should return false for patch updates within same level', async () => {

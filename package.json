@@ -1,6 +1,6 @@
 {
   "name": "mujarrad-cli",
-  "version": "1.2.0-alpha.2",
+  "version": "1.2.0",
   "description": "⚠️ ALPHA: Obsidian Knowledge Graph Integration CLI - Sync your Obsidian vaults with Mujarrad workspaces",
   "workspaces": [
     "packages/*"

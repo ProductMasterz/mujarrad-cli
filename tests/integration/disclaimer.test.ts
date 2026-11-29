@@ -139,7 +139,7 @@ describe('Disclaimer Workflow Integration', () => {
       expect(shouldShow).toBe(true);
     });
 
-    it('should show disclaimer when moving from beta to stable', async () => {
+    it('should not show a disclaimer for a stable version', async () => {
       const config = {
         apiBaseUrl: 'https://api.mujarrad.com',
         logLevel: 'info',
@@ -152,7 +152,7 @@ describe('Disclaimer Workflow Integration', () => {
 
       const shouldShow = await AlphaDisclaimer.shouldShow('1.0.0', config);
 
-      expect(shouldShow).toBe(true);
+      expect(shouldShow).toBe(false);
     });
   });
 

@@ -37,13 +37,19 @@ export class AlphaDisclaimer {
    *
    * Shows disclaimer when:
    * - No acknowledgment exists (first run)
-   * - Version level has changed (alpha → beta, beta → stable)
+   * - Version level has changed (alpha → beta)
+   * Never for a stable version.
    *
    * @param version - Current version
    * @param config - User configuration
    * @returns True if disclaimer should be shown
    */
   static async shouldShow(version: string, config: Config): Promise<boolean> {
+    // A stable release needs no disclaimer, and must not prompt agents or scripts (v1)
+    if (this.parseVersionLevel(version) === 'stable') {
+      return false;
+    }
+
     // No acknowledgment - first run
     if (!config.disclaimerAcknowledgment) {
       return true;
