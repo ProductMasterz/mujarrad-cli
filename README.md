@@ -378,6 +378,10 @@ mujarrad <command> --help    # Command-specific guidance
 
 ---
 
+## Build on Mujarrad with an agent
+
+The supported v1 path for AI agents and scripts (schemas, content, links, search, versions, logic) is in [docs/10-build-with-an-agent.md](docs/10-build-with-an-agent.md). `mujarrad api <method> <path>` reaches any endpoint and prints `{status, body}` as JSON.
+
 ## Logic tier: App Packages from the command line
 
 The CLI speaks the current backend API (`/api/auth`, `/api/organizations`, `/api/spaces`,

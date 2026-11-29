@@ -16,6 +16,7 @@ import { syncCommand } from './commands/sync.js';
 import { templateCommand } from './commands/template.js';
 import { sdkCommand } from './commands/sdk.js';
 import { orgsCommand, spacesCommand } from './commands/orgs.js';
+import { apiCommand } from './commands/api.js';
 import { logicCommand } from './commands/logic.js';
 import { testCommand } from './commands/test.js';
 
@@ -123,6 +124,7 @@ Troubleshooting:
     sdkCommand(program);
     orgsCommand(program);
     spacesCommand(program);
+    apiCommand(program);
     logicCommand(program);
     testCommand(program);
 
@@ -138,7 +140,7 @@ Troubleshooting:
     // Gracefully shutdown logger
     await logger.shutdown();
 
-    process.exit(0);
+    process.exit(typeof process.exitCode === "number" ? process.exitCode : 0); // commands may set exitCode (e.g. `api` on a non-2xx)
   } catch (error) {
     // Log error
     sessionLogger.error('CLI command failed', {
