@@ -81,7 +81,7 @@ export async function runPackage(pkg: TestPackage, opts: RunOptions): Promise<Pa
   result.key = key;
   opts.onStart?.(pkg, { space: space!, key });
 
-  const vars: Record<string, unknown> = { space, org: org.id, orgSlug: org.slug, key };
+  const vars: Record<string, unknown> = { space, spaceId: createdSpaceId ?? undefined, org: org.id, orgSlug: org.slug, key };
   let doc = prepareApp(pkg.app, space!, key);
   let failed = false;
 
@@ -245,6 +245,15 @@ async function execute(step: TestStep, ctx: ExecCtx): Promise<any> {
       const created = node?.data ?? node;
       expectOrFail(created, step.expect, 'created record');
       return created;
+    }
+    case 'api': {
+      const res = await client.raw(step.method, step.path, step.body, { anonymous: step.anonymous });
+      const out = { status: res.status, body: res.body };
+      const errors = step.expect === undefined ? [] : match(out, step.expect);
+      if (errors.length) {
+        throw new StepFailure(`${step.method} ${step.path} did not match:\n      ${errors.slice(0, 6).join('\n      ')}`, out);
+      }
+      return out;
     }
     case 'sleep':
       await sleep(step.ms);

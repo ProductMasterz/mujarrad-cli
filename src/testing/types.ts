@@ -3,7 +3,7 @@
  * forge's Logic lens does, ship it to a live backend, call it, and assert the results.
  *
  * In step fields, `{{name}}` is replaced by a variable: `space`, `org`, `orgSlug`, `key`,
- * `release`, `lastRunId`, and whatever earlier steps saved with `save`. A string that is exactly
+ * `release`, `lastRunId`, `spaceId`, and whatever earlier steps saved with `save`. A string that is exactly
  * one `{{name}}` keeps the variable's type. App documents use `__SPACE__` for the space slug and
  * keep their own `${...}` templates untouched.
  */
@@ -58,6 +58,8 @@ export type TestStep = BaseStep & (
   | { do: 'waitForRun'; match: Expectation; timeoutMs?: number }
   /** Create a record of a model type through the normal node API, outside the app. */
   | { do: 'createRecord'; type: string; title: string; attributes?: Record<string, unknown>; expect?: Expectation }
+  /** Call the core REST API (not an app endpoint) as the signed-in user; never throws on status. */
+  | { do: 'api'; method: string; path: string; body?: unknown; anonymous?: boolean; expect?: Expectation }
   | { do: 'sleep'; ms: number }
 );
 

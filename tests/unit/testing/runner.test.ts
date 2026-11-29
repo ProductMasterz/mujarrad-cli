@@ -128,6 +128,19 @@ describe('runPackage', () => {
     expect(calls[calls.length - 1]).toBe('deleteSpace');
   });
 
+  it('api steps call the core REST API with the space id and never throw on status', async () => {
+    const { client } = fakeClient();
+    client.raw = jest.fn(async (m: string) => m === 'POST'
+      ? { status: 201, body: { id: 'n1' }, headers: {}, ms: 1 } : { status: 404, body: {}, headers: {}, ms: 1 });
+    const r = await runPackage({ ...pkg, steps: [
+      { it: 'creates', do: 'api', method: 'POST', path: '/api/spaces/{{spaceId}}/x', body: {}, expect: { status: 201 }, save: { n: 'body.id' } },
+      { it: 'is gone', do: 'api', method: 'GET', path: '/api/x/{{n}}', expect: { status: 404 } },
+    ] }, { client, org });
+    expect(r.status).toBe('passed');
+    expect(client.raw.mock.calls[0][1]).toBe('/api/spaces/space-id/x');
+    expect(client.raw.mock.calls[1][1]).toBe('/api/x/n1');
+  });
+
   it('keeps the space with keep, and uses a given space without creating one', async () => {
     const { client } = fakeClient();
     await runPackage({ ...pkg, steps: pkg.steps.slice(0, 2) }, { client, org, space: 'given' });
