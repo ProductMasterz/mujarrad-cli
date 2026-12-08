@@ -19,6 +19,7 @@ import { orgsCommand, spacesCommand } from './commands/orgs.js';
 import { apiCommand } from './commands/api.js';
 import { logicCommand } from './commands/logic.js';
 import { testCommand } from './commands/test.js';
+import { mcpCommand } from './commands/mcp.js';
 
 /**
  * Mujarrad CLI - Obsidian Knowledge Graph Integration
@@ -51,7 +52,8 @@ async function main() {
 
     if (await AlphaDisclaimer.shouldShow(currentVersion, config)) {
       // Auto-accept if flag or env var present
-      if (AlphaDisclaimer.canAutoAccept()) {
+      // `mcp` is started by an MCP client over stdio: no prompt can be answered there.
+      if (AlphaDisclaimer.canAutoAccept() || process.argv[2] === 'mcp') {
         sessionLogger.info('Alpha disclaimer auto-accepted', {
           version: currentVersion,
           method: AlphaDisclaimer.hasAcceptFlag() ? 'flag' : 'env-var',
@@ -127,6 +129,7 @@ Troubleshooting:
     apiCommand(program);
     logicCommand(program);
     testCommand(program);
+    mcpCommand(program);
 
     // Parse arguments
     await program.parseAsync(process.argv);

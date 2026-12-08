@@ -377,6 +377,17 @@ mujarrad <command> --help    # Command-specific guidance
 
 The supported v1 path for AI agents and scripts (schemas, content, links, search, versions, logic) is in [docs/10-build-with-an-agent.md](docs/10-build-with-an-agent.md). `mujarrad api <method> <path>` reaches any endpoint and prints `{status, body}` as JSON.
 
+## Agents: `mujarrad mcp`
+
+`mujarrad mcp` serves Mujarrad to any MCP client as agent tools, as the signed-in user:
+
+```bash
+claude mcp add mujarrad -- npx -y mujarrad-cli mcp --space my-space
+```
+
+See [docs/10-build-with-an-agent.md](docs/10-build-with-an-agent.md). The tool list is generated from forge's
+build agent catalog (`node scripts/sync-agent-catalog.mjs <forge>/nextjs-app/lib/agent/catalog.json`).
+
 ## Logic tier: App Packages from the command line
 
 The CLI speaks the current backend API (`/api/auth`, `/api/organizations`, `/api/spaces`,

@@ -23,6 +23,17 @@ mujarrad api POST /api/spaces/my-space/nodes -d @node.json
 
 `mujarrad api` prints `{"status": <http status>, "body": <response>}` and exits with 1 when the status is not 2xx. The complete list of endpoints is the v1 OpenAPI document, served at `GET /v3/api-docs` and frozen in the backend repo at `Backend/src/test/resources/openapi/v1.json`.
 
+### Connect an agent through MCP
+
+`mujarrad mcp` runs a Model Context Protocol server on stdio. Any MCP client (Claude Code, Claude Desktop, ...) then builds on Mujarrad as the signed-in user, with typed tools instead of raw HTTP: schemas, modes, nodes, bulk writes, links, versions, search, and App Packages (validate, save, release, deploy, roll back, run, call). They are the same tools forge's Build agent uses.
+
+```bash
+mujarrad auth login                                  # once; or set MUJARRAD_TOKEN / MUJARRAD_EMAIL+PASSWORD for the server
+claude mcp add mujarrad -- npx -y mujarrad-cli mcp --space my-space
+```
+
+`--space` and `--org` set the defaults that tools fall back to, `--read-only` offers only tools that change nothing. Tools that read are marked read-only, so clients can run them without asking. `npm run build && node scripts/mcp-smoke.mjs` checks the server end to end against `MUJARRAD_API_BASE_URL`.
+
 ## 2. Organization and space
 
 ```bash
